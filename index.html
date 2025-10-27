@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Gallery</title>
+<style>
+  /* ============================= */
+  /* CSS Variables for Themes      */
+  /* ============================= */
+  :root {
+    --bg-color: #ffffff;       /* Light theme background */
+    --text-color: #333333;     /* Light theme text color */
+    --card-bg: #f0f0f0;        /* Card background in light mode */
+    --card-hover-bg: #e0e0e0;  /* Card background on hover in light mode */
+  }
+
+  /* Dark theme variables */
+  body.dark {
+    --bg-color: #1e1e1e;       /* Dark mode background */
+    --text-color: #f0f0f0;     /* Dark mode text color */
+    --card-bg: #2c2c2c;        /* Card background in dark mode */
+    --card-hover-bg: #3a3a3a;  /* Card hover background in dark mode */
+  }
+
+  /* ============================= */
+  /* Base Body Styles              */
+  /* ============================= */
+  body {
+    background-color: var(--bg-color);   /* Uses theme variable */
+    color: var(--text-color);            /* Uses theme variable */
+    font-family: Arial, sans-serif;      /* Base font */
+    margin: 0;
+    padding: 20px;
+    transition: background-color 0.3s, color 0.3s; /* Smooth theme transition */
+  }
+
+  /* ============================= */
+  /* Theme Toggle Button Styles    */
+  /* ============================= */
+  .theme-toggle {
+    margin-bottom: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    background-color: var(--card-bg); /* Button uses card background */
+    border: none;
+    border-radius: 5px;
+    transition: background-color 0.3s; /* Smooth color change on theme toggle */
+  }
+
+  /* ============================= */
+  /* Gallery Layout                */
+  /* ============================= */
+  .gallery {
+    display: flex;               /* Flex container for cards */
+    gap: 20px;                   /* Space between cards */
+    flex-wrap: wrap;             /* Wrap on smaller screens */
+    justify-content: center;     /* Center the gallery horizontally */
+  }
+
+  /* ============================= */
+  /* Card Styles                   */
+  /* ============================= */
+  .card {
+    background-color: var(--card-bg); /* Card background color */
+    border-radius: 10px;              /* Rounded corners */
+    overflow: hidden;                 /* Clip child elements */
+    width: 250px;                     /* Fixed card width */
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Subtle shadow */
+    transition: transform 0.3s, background-color 0.3s, box-shadow 0.3s, opacity 1s; 
+    opacity: 0;                        /* Start invisible for fade-in */
+  }
+
+  /* ============================= */
+  /* Card Hover Effects            */
+  /* ============================= */
+  .card:hover {
+    transform: translateY(-10px);         /* Lift the card */
+    background-color: var(--card-hover-bg); /* Change background on hover */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2); /* Increase shadow */
+  }
+
+  /* ============================= */
+  /* Card Image Styling            */
+  /* ============================= */
+  .card img {
+    width: 100%;          /* Full width of card */
+    height: 200px;        /* Fixed height */
+    object-fit: cover;    /* Crop image nicely */
+  }
+
+  /* ============================= */
+  /* Card Text Styling             */
+  /* ============================= */
+  .card h3 {
+    margin: 10px 0;       /* Space above and below heading */
+  }
+
+  .card p {
+    margin: 0 10px 15px;  /* Space around description text */
+  }
+
+  /* ============================= */
+  /* Fade-in Animation Class       */
+  /* ============================= */
+  .fade-in {
+    opacity: 1 !important; /* Makes card visible */
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================= -->
+<!-- Theme Toggle Button           -->
+<!-- ============================= -->
+<button class="theme-toggle">Toggle Theme</button>
+
+<!-- ============================= -->
+<!-- Product Gallery Container     -->
+<!-- ============================= -->
+<div class="gallery">
+  <!-- Card 1 -->
+  <div class="card">
+    <img src="https://images.pexels.com/photos/1231234/pexels-photo-1231234.jpeg" alt="Product 1">
+    <h3>Product 1</h3>
+    <p>High-quality product description goes here.</p>
+  </div>
+
+  <!-- Card 2 -->
+  <div class="card">
+    <img src="https://images.pexels.com/photos/5675678/pexels-photo-5675678.jpeg" alt="Product 2">
+    <h3>Product 2</h3>
+    <p>High-quality product description goes here.</p>
+  </div>
+
+  <!-- Card 3 -->
+  <div class="card">
+    <img src="https://images.pexels.com/photos/9109101/pexels-photo-9109101.jpeg" alt="Product 3">
+    <h3>Product 3</h3>
+    <p>High-quality product description goes here.</p>
+  </div>
+</div>
+
+<script>
+  /* ============================= */
+  /* Theme Toggle Functionality    */
+  /* ============================= */
+  const toggleButton = document.querySelector('.theme-toggle');
+
+  toggleButton.addEventListener('click', () => {
+    document.body.classList.toggle('dark'); 
+    // Toggles the "dark" class on the body
+    // CSS variables change automatically due to body.dark
+  });
+
+  /* ============================= */
+  /* Fade-in Animation on Page Load */
+  /* ============================= */
+  const cards = document.querySelectorAll('.card');
+
+  window.addEventListener('load', () => {
+    cards.forEach((card, index) => {
+      // Stagger the fade-in for each card
+      setTimeout(() => {
+        card.classList.add('fade-in'); // Add fade-in class
+      }, index * 200); // Delay each card by 200ms
+    });
+  });
+</script>
+
+</body>
+</html>
